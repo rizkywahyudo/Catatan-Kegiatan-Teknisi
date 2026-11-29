@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10131b"><meta name="description" content="Catatan kegiatan teknisi CPCM MOI">
+<link rel="manifest" href="/manifest.json"><link rel="icon" href="/icon.svg" type="image/svg+xml">
+<title>Catatan Kegiatan Teknisi CPCM MOI</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1119;--panel:#151b27;--panel2:#1b2332;--line:#2a3548;--text:#eef2f8;--muted:#98a5b8;--accent:#7c9cff;--green:#35c98a;--orange:#ffb454;--red:#ff7272}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#1a2740 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:920px;margin:auto;padding:24px 16px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#7698ff,#8d65e8);display:grid;place-items:center;font-weight:900;font-size:19px}.eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase}.top h1{font-size:clamp(20px,4vw,27px);line-height:1.2;margin:3px 0}.datepill{border:1px solid var(--line);background:#141b28;border-radius:999px;padding:8px 12px;color:var(--muted);font-size:12px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{background:linear-gradient(180deg,#171f2d,#131925);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 12px 35px #0003}.panel h2{font-size:16px;margin:0 0 15px}.field{margin-bottom:13px}.field label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid #344158;border-radius:11px;background:#0f1520;color:var(--text);padding:12px;font:inherit;outline:none}.field textarea{min-height:100px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #7c9cff22}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:11px;padding:12px 15px;font-weight:800;font-size:13px;cursor:pointer}.primary{background:linear-gradient(135deg,#7898ff,#8068e8);color:white;width:100%}.secondary{background:#26334a;color:#dce6ff;border:1px solid #3b4c69}.ghost{background:#202a3b;color:#cbd6e8}.btn:disabled{opacity:.55;cursor:wait}.hint{font-size:11px;color:var(--muted);margin-top:10px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}.stat{background:#101722;border:1px solid var(--line);border-radius:12px;padding:11px}.stat b{display:block;font-size:22px}.stat span{color:var(--muted);font-size:11px}.list{display:flex;flex-direction:column;gap:9px}.item{background:#101722;border:1px solid var(--line);border-radius:12px;padding:12px}.itemhead{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.item strong{font-size:13px}.meta{font-size:11px;color:var(--muted);margin-top:3px}.activity{margin:9px 0;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.tag{font-size:10px;font-weight:900;padding:4px 8px;border-radius:999px;white-space:nowrap}.done{background:#123d31;color:#6de2b1}.pending{background:#49351b;color:#ffc56d}.actions{display:flex;gap:7px;flex-wrap:wrap}.actions button{font-size:11px;padding:7px 9px}.report{white-space:pre-wrap;background:#0c121c;border:1px dashed #3b4b65;border-radius:12px;padding:13px;font-size:12px;color:#dce5f4;min-height:160px}.toolbar{display:flex;gap:8px;align-items:center;margin:12px 0}.toolbar select{flex:1;min-width:0;background:#0f1520;border:1px solid #344158;border-radius:10px;color:var(--text);padding:10px}.wide{grid-column:1/-1}.empty{text-align:center;color:var(--muted);padding:22px 8px;font-size:13px}.statusline{font-size:11px;color:var(--muted);margin-top:10px}.statusline.error{color:#ff9292}.statusline.ok{color:#69dca9}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.wrap{padding:18px 12px 36px}.datepill{font-size:10px;padding:7px 9px}.panel{padding:15px}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="brand"><div class="logo">C</div><div><div class="eyebrow">CPCM · MOI</div><h1>Catatan Kegiatan Teknisi</h1></div></div><div class="datepill" id="todayLabel">Memuat tanggal...</div></header>
+<div class="grid">
+<section class="panel"><h2>＋ Input Kegiatan</h2>
+<form id="entryForm">
+<div class="field"><label for="name">Nama Teknisi</label><input id="name" required placeholder="Masukkan nama teknisi" autocomplete="name"></div>
+<div class="row"><div class="field"><label for="shift">Shift</label><select id="shift"><option value="1">Shift 1</option><option value="2">Shift 2</option><option value="3">Shift 3</option></select></div>
+<div class="field"><label for="state">Status</label><select id="state"><option value="Pending">Pending</option><option value="Done">Done</option></select></div></div>
+<div class="field"><label for="activity">Kegiatan</label><textarea id="activity" required placeholder="Tuliskan kegiatan atau pekerjaan teknisi..."></textarea></div>
+<button class="btn primary" id="saveBtn" type="submit">Simpan Kegiatan</button>
+<div class="statusline" id="formStatus">Tanggal dan waktu dicatat otomatis.</div>
+</form></section>
+<section class="panel"><h2>▦ Rekap Kegiatan Hari Ini</h2>
+<div class="stats"><div class="stat"><b id="total">0</b><span>Total kegiatan</span></div><div class="stat"><b id="pendingCount">0</b><span>Pending</span></div><div class="stat"><b id="doneCount">0</b><span>Done</span></div></div>
+<div class="toolbar"><select id="filterShift"><option value="all">Semua Shift</option><option value="1">Shift 1</option><option value="2">Shift 2</option><option value="3">Shift 3</option></select><button class="btn secondary" id="refreshBtn" type="button">Muat ulang</button></div>
+<div id="entries" class="list"><div class="empty">Menghubungkan ke spreadsheet...</div></div>
+</section>
+<section class="panel wide"><h2>▤ Laporan Siap Disalin</h2>
+<div class="toolbar"><label for="reportShift" style="font-size:12px;color:var(--muted)">Laporan:</label><select id="reportShift"><option value="1">Shift 1</option><option value="2">Shift 2</option><option value="3">Shift 3</option></select><button class="btn secondary" id="copyBtn" type="button">Copy Laporan</button></div>
+<div class="report" id="reportText">Belum ada kegiatan untuk shift ini.</div><div class="statusline" id="copyStatus">Pilih shift untuk melihat format laporan.</div>
+</section>
+</div>
+<footer class="hint" style="text-align:center;margin-top:18px">Catatan Kegiatan Teknisi CPCM MOI · Data tersimpan di Google Spreadsheet</footer>
+</main>
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbyB5-Csj7EXsFxGNZLBbB_LpxBdX_H-hGHr67xIFNi8BVknZ06JMhju1iHvghzAo-CDPg/exec";
+const $ = id => document.getElementById(id);
+let records = [];
+const todayISO = () => { const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+const formatDate = iso => new Date(iso+'T00:00:00').toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'});
+$('todayLabel').textContent = new Date().toLocaleDateString('id-ID',{weekday:'short',day:'2-digit',month:'short',year:'numeric'});
+function setStatus(message,type=''){ $('formStatus').textContent=message; $('formStatus').className='statusline '+type; }
+function jsonp(url){return new Promise((resolve,reject)=>{const cb='cb_'+Date.now()+'_'+Math.random().toString(36).slice(2);const s=document.createElement('script');const timer=setTimeout(()=>{cleanup();reject(new Error('Waktu koneksi habis.'))},15000);function cleanup(){clearTimeout(timer);delete window[cb];s.remove()}window[cb]=data=>{cleanup();resolve(data)};s.onerror=()=>{cleanup();reject(new Error('Gagal menghubungi spreadsheet.'))};s.src=url+(url.includes('?')?'&':'?')+'callback='+cb+'&date='+encodeURIComponent(todayISO());document.body.appendChild(s);});}
+async function loadRecords(){if(API_URL.startsWith('PASTE_')){$('entries').innerHTML='<div class="empty">Hubungkan Google Spreadsheet terlebih dahulu. Ikuti README.md.</div>';return;}try{const data=await jsonp(API_URL);if(!data.ok)throw new Error(data.error||'Gagal memuat data');records=data.records||[];render();}catch(e){$('entries').innerHTML='<div class="empty">'+escapeHtml(e.message)+'</div>';}}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function visibleRecords(){const f=$('filterShift').value;return records.filter(r=>f==='all'||String(r.shift)===f);}
+function render(){const list=visibleRecords();$('total').textContent=list.length;$('pendingCount').textContent=list.filter(r=>r.status==='Pending').length;$('doneCount').textContent=list.filter(r=>r.status==='Done').length;
+$('entries').innerHTML=list.length?list.slice().reverse().map(r=>`<article class="item"><div class="itemhead"><div><strong>${escapeHtml(r.name)}</strong><div class="meta">Shift ${escapeHtml(r.shift)} · ${escapeHtml(r.time||'')}</div></div><span class="tag ${r.status==='Done'?'done':'pending'}">${escapeHtml(r.status)}</span></div><div class="activity">${escapeHtml(r.activity)}</div><div class="actions"><button class="btn ghost" onclick="toggleStatus('${escapeHtml(r.id)}','${r.status==='Done'?'Pending':'Done'}')">Tandai ${r.status==='Done'?'Pending':'Done'}</button></div></article>`).join(''):'<div class="empty">Belum ada kegiatan hari ini.</div>';renderReport();}
+function report(){const shift=$('reportShift').value;const items=records.filter(r=>String(r.shift)===shift);const greeting=shift==='3'?'Selamat malam':'Selamat sore';const date=formatDate(todayISO());const body=items.length?items.map((r,i)=>`${i+1}. ${r.activity}${r.status==='Pending'?' (PENDING)':''}`).join('\n'):'Belum ada kegiatan yang dicatat.';return `${greeting}\nIzin Laporan kegiatan teknisi shift ${shift}\nTanggal : ${date}\n\n${body}\n\nBerikut Laporan Teknisi Hari ini,\nTerimakasih.\nCC : @Adjierizky @Panji2020`;}
+function renderReport(){$('reportText').textContent=report();}
+async function submitData(payload){const body=new URLSearchParams(payload);await fetch(API_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body});}
+$('entryForm').addEventListener('submit',async e=>{e.preventDefault();if(!API_URL.startsWith('https://script.google.com/')){setStatus('URL Apps Script belum diatur. Lihat README.md.','error');return;}const btn=$('saveBtn');btn.disabled=true;btn.textContent='Menyimpan...';const payload={action:'add',name:$('name').value.trim(),shift:$('shift').value,activity:$('activity').value.trim(),status:$('state').value,date:todayISO()};try{await submitData(payload);setStatus('Permintaan simpan dikirim. Memuat ulang data...','ok');$('activity').value='';setTimeout(loadRecords,1800);}catch(err){setStatus('Gagal mengirim: '+err.message,'error');}finally{btn.disabled=false;btn.textContent='Simpan Kegiatan';}});
+window.toggleStatus=async(id,status)=>{try{await submitData({action:'update',id,status});setStatus('Perubahan status dikirim. Memuat ulang data...','ok');setTimeout(loadRecords,1500);}catch(e){setStatus('Gagal mengubah status: '+e.message,'error');}};
+$('filterShift').addEventListener('change',render);$('reportShift').addEventListener('change',renderReport);$('refreshBtn').addEventListener('click',loadRecords);
+$('copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(report());$('copyStatus').textContent='Laporan berhasil disalin. Tempelkan ke WhatsApp.';}catch(e){const range=document.createRange();range.selectNodeContents($('reportText'));const sel=getSelection();sel.removeAllRanges();sel.addRange(range);$('copyStatus').textContent='Pilih teks laporan lalu salin.';}});
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+loadRecords();
+</script></body></html>
