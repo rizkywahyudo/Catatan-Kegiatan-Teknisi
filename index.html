@@ -50,7 +50,45 @@ function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;',
 function visibleRecords(){const f=$('filterShift').value;return records.filter(r=>f==='all'||String(r.shift)===f);}
 function render(){const list=visibleRecords();$('total').textContent=list.length;$('pendingCount').textContent=list.filter(r=>r.status==='Pending').length;$('doneCount').textContent=list.filter(r=>r.status==='Done').length;
 $('entries').innerHTML=list.length?list.slice().reverse().map(r=>`<article class="item"><div class="itemhead"><div><strong>${escapeHtml(r.name)}</strong><div class="meta">Shift ${escapeHtml(r.shift)} · ${escapeHtml(r.time||'')}</div></div><span class="tag ${r.status==='Done'?'done':'pending'}">${escapeHtml(r.status)}</span></div><div class="activity">${escapeHtml(r.activity)}</div><div class="actions"><button class="btn ghost" onclick="toggleStatus('${escapeHtml(r.id)}','${r.status==='Done'?'Pending':'Done'}')">Tandai ${r.status==='Done'?'Pending':'Done'}</button></div></article>`).join(''):'<div class="empty">Belum ada kegiatan hari ini.</div>';renderReport();}
-function report(){const shift=$('reportShift').value;const items=records.filter(r=>String(r.shift)===shift);const greeting=shift==='3'?'Selamat malam':'Selamat sore';const date=formatDate(todayISO());const body=items.length?items.map((r,i)=>`${i+1}. ${r.activity}${r.status==='Pending'?' (PENDING)':''}`).join('\n'):'Belum ada kegiatan yang dicatat.';return `${greeting}\nIzin Laporan kegiatan teknisi shift ${shift}\nTanggal : ${date}\n\n${body}\n\nBerikut Laporan Teknisi Hari ini,\nTerimakasih.\nCC : @Adjierizky @Panji2020`;}
+
+function report() {
+  const shift = $('reportShift').value;
+
+  // Ambil kegiatan sesuai shift yang dipilih
+  const items = records.filter(
+    r => String(r.shift) === String(shift)
+  );
+
+  // Sapaan berdasarkan shift
+  const greeting = shift === '1'
+    ? 'Selamat sore'
+    : 'Selamat malam';
+
+  // Tanggal otomatis
+  const date = formatDate(todayISO());
+
+  // Format kegiatan dengan ikon status
+  const body = items.length
+    ? items.map(r => {
+        const icon = String(r.status).toLowerCase() === 'done'
+          ? '✅'
+          : '⌛';
+
+        return `${icon} ${r.activity}`;
+      }).join('\n')
+    : 'Belum ada kegiatan yang dicatat.';
+
+  // Template laporan
+  return `${greeting}
+Izin Laporan kegiatan teknisi shift ${shift}
+Tanggal : ${date}
+
+${body}
+
+Berikut Laporan Teknisi Hari ini,
+Terimakasih.
+CC : @Adjierizky @Panji2020`;
+  }
 function renderReport(){$('reportText').textContent=report();}
 async function submitData(payload){const body=new URLSearchParams(payload);await fetch(API_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body});}
 $('entryForm').addEventListener('submit',async e=>{e.preventDefault();if(!API_URL.startsWith('https://script.google.com/')){setStatus('URL Apps Script belum diatur. Lihat README.md.','error');return;}const btn=$('saveBtn');btn.disabled=true;btn.textContent='Menyimpan...';const payload={action:'add',name:$('name').value.trim(),shift:$('shift').value,activity:$('activity').value.trim(),status:$('state').value,date:todayISO()};try{await submitData(payload);setStatus('Permintaan simpan dikirim. Memuat ulang data...','ok');$('activity').value='';setTimeout(loadRecords,1800);}catch(err){setStatus('Gagal mengirim: '+err.message,'error');}finally{btn.disabled=false;btn.textContent='Simpan Kegiatan';}});
